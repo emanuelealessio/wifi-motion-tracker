@@ -1,0 +1,52 @@
+# Example configuration for a 10×8 m living room with two access points.
+# Copy this file and adjust to your environment.
+
+room:
+  width_m: 10.0           # east-west dimension
+  height_m: 8.0           # north-south dimension
+  grid_resolution_m: 0.25 # smaller = finer map but slower rendering
+
+scan:
+  interface: "wlan0"      # run `ip link show` to find your interface name
+  backend: "auto"         # auto-detects iw > iwlist > nmcli > mock
+  interval_s: 2.0         # 2 s is a good starting point; reduce for faster detection
+  scans_per_session: 120  # ~4 minutes of data
+  sudo: true
+  timeout_s: 10.0
+
+processing:
+  variance_window: 10
+  # Tuning motion_threshold:
+  #   In a completely empty room, let the tool run for 60 s and note the
+  #   reported variance.  Set threshold to ~2× that baseline value.
+  #   Typical indoor environments: 1.0–5.0 dBm²
+  motion_threshold: 3.0
+  ema_alpha: 0.3
+  kalman_enabled: false
+  # Indoor with plasterboard walls → 2.5–3.0
+  # Dense concrete / many reflectors → 3.5–4.0
+  path_loss_exponent: 2.7
+
+access_points:
+  # Router near the front door (bottom-left corner)
+  - bssid: "aa:bb:cc:dd:ee:ff"
+    ssid: "HomeRouter"
+    x: 0.5            # 0.5 m from left wall
+    y: 0.5            # 0.5 m from bottom wall
+    tx_power_dbm: 20.0
+
+  # WiFi repeater on the far side of the room
+  - bssid: "11:22:33:44:55:66"
+    ssid: "Repeater"
+    x: 9.5
+    y: 7.5
+    tx_power_dbm: 17.0
+
+  # Optional: a third AP gives trilateration a much better fix
+  # - bssid: "de:ad:be:ef:00:01"
+  #   ssid: "ThirdAP"
+  #   x: 5.0
+  #   y: 0.3
+  #   tx_power_dbm: 18.0
+
+data_dir: "./data"

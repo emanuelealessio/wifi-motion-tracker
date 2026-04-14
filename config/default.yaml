@@ -1,0 +1,38 @@
+room:
+  width_m: 10.0           # room width in metres (x-axis)
+  height_m: 8.0           # room height in metres (y-axis)
+  grid_resolution_m: 0.25 # spatial resolution of heatmap grid (one cell side)
+
+scan:
+  interface: "wlan0"      # WiFi interface name (check: ip link show)
+  backend: "auto"         # "iw" | "iwlist" | "nmcli" | "mock"
+  interval_s: 2.0         # seconds between consecutive scans
+  scans_per_session: 0    # 0 = infinite; positive N = stop after N scans
+  sudo: true              # most scanning tools require root privileges
+  timeout_s: 10.0         # subprocess timeout per scan
+
+processing:
+  variance_window: 10     # rolling window size (number of scans) for variance
+  motion_threshold: 3.0   # dBm² variance threshold to trigger a motion event
+  ema_alpha: 0.3          # EMA smoothing factor (0=no smoothing, 1=raw)
+  kalman_enabled: false   # enable Kalman filter pre-smoothing (requires scipy)
+  path_loss_exponent: 2.5 # 2.0 = free space  |  3.0–4.0 = dense indoor
+
+# Known access points with physical positions in the room.
+# x and y are in metres from the bottom-left corner of the room.
+# Leave empty to use signal strength visualisation only (no trilateration).
+access_points: []
+# Example:
+# access_points:
+#   - bssid: "aa:bb:cc:dd:ee:ff"
+#     ssid: "HomeRouter"
+#     x: 0.5
+#     y: 0.5
+#     tx_power_dbm: 20.0
+#   - bssid: "11:22:33:44:55:66"
+#     ssid: "Repeater"
+#     x: 9.5
+#     y: 7.5
+#     tx_power_dbm: 17.0
+
+data_dir: "./data"

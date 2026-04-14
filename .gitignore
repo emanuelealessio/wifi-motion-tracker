@@ -24,8 +24,9 @@ htmlcov/
 .mypy_cache/
 
 # Data (runtime output — do not commit)
-data/sessions/
-data/maps/
+data/sessions/*
+data/maps/*
+data/maps/live/
 !data/.gitkeep
 !data/sessions/.gitkeep
 !data/maps/.gitkeep
